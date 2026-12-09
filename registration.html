@@ -1,0 +1,55 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+</head>
+<link rel="stylesheet" href="regisStyle.css">
+<body>
+    <audio src=""></audio>
+    <form action=""></form> 
+    <div class="container">
+        <div class="header">
+
+            <div class="bee-icon">🐝</div>
+            <h1 style="font-family: cursive;">BEE A MENU</h1><br>
+            <h2>Hive Identity (Register)</h2>
+            <p>Register your delivery profile data here first.</p>
+        </div>
+            
+            <div class="input-group">
+                <label for="runame">Keeper's Name:</label>
+                <input type="text" id="runame"><br>
+            </div>
+
+            <div class="input-group">
+                <label for="rpass">Keeper's Password:</label>
+                <input type="password" id="rpass"><br>
+            </div>
+
+            <br><br>
+            
+                <div class="btn-submit">
+            <button type="button" onclick="register()">Save Identity</button>
+        </div>
+    </div>
+    
+    
+</form>
+
+<script>
+    let student = {};
+
+    function register(){
+        let username = document.getElementById("runame").value;
+        let password = document.getElementById("rpass").value;
+
+        student.username = username;
+        student.password = password;
+            alert("REGISTERED");
+
+            window.location.href = "login.html";
+    }
+</script>
+</body>
+</html>

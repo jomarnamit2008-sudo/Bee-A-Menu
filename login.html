@@ -1,0 +1,49 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<link rel="stylesheet" href="logStyle.css">
+<body>
+
+    <h1><strong>LOGIN:</strong></h1>
+    <br><br>
+    <label for="uname">Keeper's Name::</label>
+    <input type="text" id="uname"><br>
+    
+    <label for="pass">Keeper's Password:</label>
+    <input type="password" id="pass"><br>
+
+    <br><br>
+    
+    <button onclick="login()">Login</button>
+
+
+
+
+
+    <script>
+
+        let student = {};
+
+        function login(){
+            let username = document.getElementById("uname").value;
+            let password = document.getElementById("pass").value;
+
+            student.username = username;
+            student.password = password;
+
+            if (student.username === username && student.password === password) {
+                alert("Correct Credentials!");
+            } else {
+                alert("invalid Credentials!");
+            }
+
+            if(username === student.username && password === student.password){
+        window.location.href = "home.html";
+    }
+        }
+    </script>
+</body>
+</html>
