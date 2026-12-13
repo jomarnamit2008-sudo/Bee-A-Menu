@@ -1,78 +1,175 @@
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bee A Menu</title>
+  <link rel="stylesheet" href="orderStyle.css">
 </head>
-<link rel="stylesheet" href="orderStyle.css">
+
 <body>
-    <h1>BEE A MENU:</h1>
+  <div class="menu-container">
+    <form action=""></form>
+    <div class="container">
+      <h2 style="font-family: cursive;">MUSIC:</h1>
+        <div class="audio">
+          <audio controls>
+            <source type="audio/mpeg" src="Chill Songs Vol.02 _ Cozy & Relaxing Music for a Peaceful Day.mp3"
+              class="aduio">
+          </audio>
+        </div>
+        <form action="">
+
+          <div class="menu-header">
+            <h1 style="font-family: cursive;">BEE A MENU <p class="bee-icon">🐝</p></h1>
+          </div>
+
+          <h1 style="font-family: cursive;">Keeper's Information:</h1>
+
+          <br>
+
+          <div class="input-group">
+            <label for="firstname">Firstname:</label>
+            <input type="text" id="firstname" placeholder="Enter your Firstname" required>
+          </div>
+
+          <div class="input-group">
+            <label for="lastname">Lastname:</label>
+            <input type="text" id="lastname" placeholder="Enter your Lastname" required>
+          </div>
+
+          <div class="input-group">
+            <label for="gmail">Gmail:</label>
+            <input type="email" id="gmail" placeholder="Enter your Email Address" required>
+          </div>
+
+          <div class="input-group">
+            <label for="address">Address:</label>
+            <textarea name="address" id="address" style="width: 870px; height: 50px;" placeholder="Enter your Address"
+              required></textarea>
+          </div>
+
+          <div class="input-group">
+            <label for="number">Phone Number:</label>
+            <input type="text" id="number" placeholder="Enter your Phone number" required>
+          </div>
+
+        </form>
+    </div>
+
 
     <br><br>
+    <div class="bee-menu">
+      <h2><p class="bee-icon">🐝</p> BEE A MENU</h2>
+      <h1 style="font-family: cursive;">Order:</h1>
+      <div class="menu-grid"> <!-- gi ilisan nako ni para 3 columns -->
+        <div class="menu-item">
+          <div class="btn-add">
+            <div class="menu-cart">
+              <img src="https://bulgarianteacompany.com/wp-content/uploads/2024/12/polzite-na-meda-768x432.png">
+              <button class="btn-submit" onclick="addOrder('Honey Tea', 50)">Honey Tea - ₱50</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="btn-add">
+            <div class="menu-cart">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpf3zztpYeerEXhPZxh_zLu4UQCnn0q9JuGMp4Hz41qN98s_HbPciLsr5n&s=10">
+              <button class="btn-submit" onclick="addOrder('Bee Burger', 120)">Bee Burger - ₱120</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="btn-add">
+            <div class="menu-cart">
+              <img
+                src="https://d1w7312wesee68.cloudfront.net/ymDqE5KYMkkWrNSfehV682C2ihfWtNNsYmQgH8gbyUE/resize:fit:720:720/plain/s3://toasttab/menu_service/restaurants/af270e6a-07e5-497f-bbf1-979f7e0a03de/MenuItem/7c355dae-b5ca-4825-8814-639458704b87.png">
+              <button class="btn-submit" onclick="addOrder('Pollen Fries', 80)">Pollen Fries - ₱80</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
-    <form action="">
-        <fieldset>
-            <label>Firstname:</label>
-            <input type="text" id="firstname" placeholder="Enter your Firstname" required>
+      <h3 style="font-family: cursive;">Your Order:</h3>
+      <ul id="orderList">
+        <li>No Order yet.</li>
+      </ul>
 
-            <br><br>
+      <br>
 
-            <label>Lastname:</label>
-            <input type="text" id="lastname" placeholder="Enter your Lastname" required>
+      <p><b>Total: ₱<span id="total">0</span></b></p>
 
-            <br><br>
+      <button class="btn-submit" onclick="orderSubmit()">Submit Order</button>
 
-            <label>Gmail:</label>
-            <input type="email" id="gmail" placeholder="Enter your Email Address" required>
+      <div id="receiptBox"></div>
+    </div>
+  </div>
 
-            <br><br>
+  <script>
+    let content = [];
+    let total = 0;
 
-            <label for="address">Address:</label>
-            <textarea name="address" id="address" style="width: 200; height: 50;" placeholder="Enter your Address" required></textarea>
+    function addOrder(item, price) {
+      content.push({ name: item, price: price });
+      total += price;
+      updateOrderList();
+    }
 
-            <br><br>
+    function updateOrderList() {
+      let orderList = document.getElementById('orderList');
+      let totalSpan = document.getElementById('total');
+      orderList.innerHTML = "";
 
-            <label for="number">Phone Number:</label>
-            <input type="number" id="number" placeholder="Enter your Phone number" required>
+      if (content.length === 0) {
+        orderList.innerHTML = "<li>Wala pa kay order</li>";
+      } else {
+        content.forEach(order => {
+          orderList.innerHTML += `<li>${order.name} - ₱${order.price}</li>`;
+        });
+      }
+      totalSpan.innerText = total;
+    }
 
-            <br><br>
-        
-            <button type="button" onclick="generateReceipt()">Register</button>
-    
-            <br><br>
-        </fieldset>
-</form>
+    // Function for submit
+    function orderSubmit() {
 
-<script>
-    function generateReceipt() {
-        // Get input values
-        let firstname = document.getElementById("firstname").value;
-        let lastname = document.getElementById("latname").value;
-        let address = document.getElementById("address").value;
-        let birthday = document.getElementById("birthday").value;
-        let gender = document.getElementsByName("gender");
+      // This is for submiting before ordering
+      if (content.length === 0) {
+        alert("Order sa usa bai! 🐝");
+        return;
+      }
 
-        // Create receipt content
-        let content = "       REGISTERED ACCOUNT\n";
-        content = content + "============================\n";
-        content = content + "Firstname: " + firstname + "\n";
-        content = content + "Lastname: " + lastname + "\n";
-        content = content + "birthday: " + address + "\n";
-        content = content + "address: " + birthday + "\n";
-        content = content + "gender: " + gender + "\n";
-        content = content + "============================\n";
+      // Get the Information.
+      let firstname = document.getElementById("firstname").value;
+      let lastname = document.getElementById("lastname").value; // gi fix ang typo
+      let gmail = document.getElementById("gmail").value;
+      let address = document.getElementById("address").value;
+      let number = document.getElementById("number").value; // gi fix pud ni
 
-        // Create downloadable text file
-        let text_file = new Blob([content], {
-            type: "text/plain"
-        })
+      let receiptBox = document.getElementById('receiptBox');
+      let receipt = `
+    <h3>🧾 RECEIPT</h3>
+    <hr>
+    <h4>KEEPER'S INFORMATION</h4>
+    <p><b>Name:</b> ${firstname} ${lastname}</p>
+    <p><b>Gmail:</b> ${gmail}</p>
+    <p><b>Address:</b> ${address}</p>
+    <p><b>Phone:</b> ${number}</p>
+    <hr>
+    <h4>ORDER SUMMARY</h4>
+  `;
+      for (let i = 0; i < content.length; i++) {
+        receipt += '<p>' + content[i].name + ' ........ ₱' + content[i].price + '</p>';
+      }
 
-        let link = document.createElement("a");
-        link.href = URL.createObjectURL(text_file);
-        link.download = "My_Information.txt";
-        link.click();
+      receipt += `<hr><h4>TOTAL: ₱${total}</h4>`;
+      receipt += `<p>Thank you for ordering at BEE A MENU!</p>`;
+
+      receiptBox.innerHTML = receipt;
 
     }
-</script>
+  </script>
 </body>
+
 </html>
