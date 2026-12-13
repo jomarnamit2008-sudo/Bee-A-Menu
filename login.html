@@ -7,17 +7,33 @@
 <link rel="stylesheet" href="logStyle.css">
 <body>
 
-    <h1><strong>LOGIN:</strong></h1>
-    <br><br>
-    <label for="uname">Keeper's Name::</label>
-    <input type="text" id="uname"><br>
-    
-    <label for="pass">Keeper's Password:</label>
-    <input type="password" id="pass"><br>
+    <form action=""></form> 
+    <div class="container">
+        <div class="header">
 
-    <br><br>
+            <div class="bee-icon">🐝</div>
+            <h1 style="font-family: cursive;">BEE A MENU</h1><br>
+            <h2>Hive Identity (Login)</h2>
+            <p>Login your delivery profile data here first.</p>
+        </div>
+            
+            <div class="input-group">
+                <label for="runame">Keeper's Name:</label>
+                <input type="text" id="runame"><br>
+            </div>
+
+            <div class="input-group">
+                <label for="rpass">Keeper's Password:</label>
+                <input type="password" id="rpass"><br>
+            </div>
+
+            <br><br>
+            
+            <button type="button" class="btn-submit" onclick="login()">Save Identity</button>
+    </div>
     
-    <button onclick="login()">Login</button>
+    
+</form>
 
 
 
@@ -28,8 +44,8 @@
         let student = {};
 
         function login(){
-            let username = document.getElementById("uname").value;
-            let password = document.getElementById("pass").value;
+            let username = document.getElementById("runame").value;
+            let password = document.getElementById("rpass").value;
 
             student.username = username;
             student.password = password;
